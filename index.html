@@ -30,9 +30,46 @@ h2{font-size:clamp(30px,5vw,46px);font-weight:normal;color:var(--wine);margin:10
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
 @media(max-width:520px){.hero-inner{padding:45px 18px 38px}.section{padding:62px 18px}.event{grid-template-columns:95px 1fr;gap:10px}.event strong{font-size:18px}.detail-value{font-size:19px}.timebox{min-width:72px;padding:13px 8px}.num{font-size:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+#musicBtn {
+    background: #561d38;
+    color: white;
+    border: 1px solid #c69a52;
+    padding: 13px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
 </style>
 </head>
 <body>
+<!-- Background Music Player -->
+<div class="music-player">
+    <audio id="bgMusic" loop>
+        <source src="music/dilruba-dilnashi.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <button id="musicBtn" onclick="toggleMusic()">
+        🎵 Play Music
+    </button>
+</div>
+
+
+
+
+
+
 <header class="hero" id="top">
   <div class="hero-inner">
     <div class="om">॥ श्री गणेशाय नमः ॥</div>
@@ -110,5 +147,20 @@ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sanket and Nikita//Engagem
 document.getElementById('calendarLink').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));document.getElementById('calendarLink').download='Sanket-Nikita-Engagement.ics';
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+<script>
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        musicBtn.innerHTML = "⏸ Pause Music";
+    } else {
+        music.pause();
+        musicBtn.innerHTML = "🎵 Play Music";
+    }
+}
 </script>
 </body></html>
